@@ -1,1 +1,3 @@
-Welcome to the MOTOR-BACKEND wiki!
+## Descripción General del Backend y Estado Actual
+
+Este backend es una API RESTful construida con NestJS que gestiona el registro e inicio de sesión (autenticación) de usuarios. Este proyecto utiliza Node.js con el framework NestJS junto con TypeORM para conectarse a una base de datos MySQL, implementando autenticación JWT para las sesiones. Actualmente el backend funciona de forma autónoma (no está conectado al frontend todavía) pero es completamente funcional por sí solo, proporcionando endpoints para registro/login de usuarios. Está listo para integrarse fácilmente con cualquier frontend u otros servicios que necesiten manejar autenticación de usuarios. En un futuro se pretende guardar información de cada usuario para personalizar las recomendaciones del motor de inspiración.
