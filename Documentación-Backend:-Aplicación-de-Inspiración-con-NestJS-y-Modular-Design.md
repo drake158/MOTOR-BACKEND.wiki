@@ -22,3 +22,29 @@ El proyecto adopta una arquitectura modular proporcionada por NestJS, que sigue 
 * Proveedor de Datos (Repositorio/Entidad): A través de TypeORM, cada módulo (p. ej. UsersModule) define una entidad (p. ej. User) y utiliza un Repositorio para interactuar con la base de datos. Esto sigue el patrón Repository abstraiendo las operaciones de persistencia.
 
 Este patrón de diseño principal (módulos con controladores y servicios usando inyección de dependencias) facilita un código mantenible. Cada componente tiene una única responsabilidad clara y las dependencias se administran de forma centralizada por el framework (principio de inversión de control). Además, la modularidad permite escalar la aplicación agregando nuevas funcionalidades (por ejemplo, un módulo nuevo para otra característica) sin afectar las existentes, cumpliendo con patrones de diseño sólidas y buenas prácticas.
+
+### 3.1 Principios SOLID aplicados en NestJS
+
+NestJS es un framework orientado a TypeScript y diseño por clases, lo que facilita seguir los principios SOLID de la ingeniería de software. A continuación se describe cómo estos principios se reflejan o se cumplen en la estructura de este backend:
+
+#### 3.1.1 Principio de Responsabilidad Única (Single Responsibility Principle)
+
+Cada componente del backend tiene una responsabilidad específica y única. Por ejemplo, el AuthController sólo se encarga de recibir y responder peticiones de autenticación, mientras que el AuthService contiene únicamente la lógica de autenticación (validar credenciales, generar JWT, etc.). De igual forma, el UsersService se ocupa solo de la gestión de usuarios (crear usuarios, buscarlos en la base de datos). Esta separación garantiza que cada clase/módulo haga solo una cosa, facilitando su comprensión y mantenimiento.
+
+#### 3.1.2 Principio de Abierto/Cerrado (Open/Closed Principle)
+
+El diseño modular de NestJS permite extender funcionalidades sin modificar el código existente. Por ejemplo, si en el futuro se quisiera agregar un método de autenticación adicional (como OAuth), se podría crear un nuevo servicio o módulo que implemente esa lógica sin tener que cambiar el funcionamiento interno de AuthService ya existente. Los controladores y servicios están abiertos a extensión (podemos añadir nuevas rutas, nuevos servicios) pero cerrados a modificaciones en su contrato básico. Además, el uso de interfaces (por ejemplo, en repositorios o servicios) permitiría cambiar implementaciones sin alterar quien las usa.
+
+#### 3.1.3 Principio de Sustitución de Liskov (Liskov Substitution Principle)
+
+NestJS favorece el uso de abstracciones e interfaces. En este proyecto, los servicios o módulos podrían implementarse de múltiples formas mientras cumplan el contrato esperado. Por ejemplo, el UsersService utiliza un repositorio TypeORM por detrás; si quisiéramos sustituir la base de datos (digamos usar MongoDB en lugar de MySQL), podríamos crear otra implementación del servicio o repositorio que cumpla los mismos métodos. Desde la perspectiva del controlador o del AuthService, seguiría funcionando ya que cualquier clase derivada o implementadora que respete la interfaz puede sustituir a la original sin romper la aplicación.
+
+#### 3.1.4 Principio de Segregación de Interfaces (Interface Segregation Principle)
+
+Este principio indica que es mejor tener interfaces específicas en vez de una general gigante. En NestJS, la estructuración en módulos y servicios especializados refleja este principio. Por ejemplo, el servicio de usuarios (UsersService) expone solo métodos relacionados con usuarios (crear, buscar por email, etc.), y el servicio de autenticación (AuthService) expone únicamente métodos de autenticación (login, register). No existe una única clase grande que haga todo; en cambio, se segregan las “interfaces” (en la práctica, las clases y sus métodos públicos) según la funcionalidad. Esto hace que cada parte del código dependa solo de lo que realmente utiliza.
+
+#### 3.1.5 Principio de Inversión de Dependencias (Dependency Inversion Principle)
+
+NestJS está construido sobre el concepto de inyección de dependencias, lo que significa que los módulos de alto nivel no crean por sí mismos las instancias de módulos de bajo nivel, sino que dependen de abstracciones o de la infraestructura de NestJS para obtener esas instancias. En este backend, por ejemplo, el AuthService no crea directamente un UsersService, sino que NestJS se lo inyecta en el constructor. De esta forma, AuthService (nivel alto) no está acoplado a una implementación concreta de UsersService (nivel bajo), sino a la abstracción definida por NestJS (el token de proveedor del UsersService). Esto cumple inversión de dependencias: los detalles (ej. cómo se obtiene el usuario de la BD) dependen de abstracciones (p. ej. método findByEmail) y no al revés. Esto también facilita la pruebas unitarias, ya que se podrían mockear las dependencias.
+
+En conjunto, gracias a NestJS y su estructura, el proyecto sigue los principios SOLID: cada clase con responsabilidad única, posibilidad de extensión sin modificar código existente, intercambiabilidad de componentes siguiendo contratos, interfaces especializadas por funcionalidad y dependencias invertidas mediante inyección. Esto resulta en un backend más mantenible, escalable y fácil de probar.
