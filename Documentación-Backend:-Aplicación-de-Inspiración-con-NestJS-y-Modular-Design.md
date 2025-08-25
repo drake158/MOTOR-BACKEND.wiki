@@ -56,3 +56,7 @@ En conjunto, gracias a NestJS y su estructura, el proyecto sigue los principios 
 - **Testabilidad:** Inyección de dependencias y separación clara de responsabilidades.
 - **Flexibilidad:** Compatible con múltiples transportes (HTTP, WebSockets, gRPC, GraphQL).
 - **Consistencia:** Arquitectura de inspiración Angular que estandariza buenas prácticas.
+
+## 5. Diagrama UML Inical
+<img width="1617" height="1458" alt="image" src="https://github.com/user-attachments/assets/f9859b92-53f3-4ab8-b76d-83c9463525f9" />
+
