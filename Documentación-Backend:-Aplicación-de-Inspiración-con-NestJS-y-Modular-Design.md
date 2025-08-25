@@ -48,3 +48,11 @@ Este principio indica que es mejor tener interfaces específicas en vez de una g
 NestJS está construido sobre el concepto de inyección de dependencias, lo que significa que los módulos de alto nivel no crean por sí mismos las instancias de módulos de bajo nivel, sino que dependen de abstracciones o de la infraestructura de NestJS para obtener esas instancias. En este backend, por ejemplo, el AuthService no crea directamente un UsersService, sino que NestJS se lo inyecta en el constructor. De esta forma, AuthService (nivel alto) no está acoplado a una implementación concreta de UsersService (nivel bajo), sino a la abstracción definida por NestJS (el token de proveedor del UsersService). Esto cumple inversión de dependencias: los detalles (ej. cómo se obtiene el usuario de la BD) dependen de abstracciones (p. ej. método findByEmail) y no al revés. Esto también facilita la pruebas unitarias, ya que se podrían mockear las dependencias.
 
 En conjunto, gracias a NestJS y su estructura, el proyecto sigue los principios SOLID: cada clase con responsabilidad única, posibilidad de extensión sin modificar código existente, intercambiabilidad de componentes siguiendo contratos, interfaces especializadas por funcionalidad y dependencias invertidas mediante inyección. Esto resulta en un backend más mantenible, escalable y fácil de probar.
+
+## 4. Ventajas de la Arquitectura NestJS
+
+- **Escalabilidad:** Modularidad y DI permiten crecer sin pérdida de control.
+- **Mantenibilidad:** Código organizado y fácil de extender.
+- **Testabilidad:** Inyección de dependencias y separación clara de responsabilidades.
+- **Flexibilidad:** Compatible con múltiples transportes (HTTP, WebSockets, gRPC, GraphQL).
+- **Consistencia:** Arquitectura de inspiración Angular que estandariza buenas prácticas.
